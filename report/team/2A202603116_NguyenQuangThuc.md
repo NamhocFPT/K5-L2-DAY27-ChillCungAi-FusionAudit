@@ -17,6 +17,8 @@
 ## 3. Bằng chứng
 
 - Các dòng đã ghi / phụ trách trong `ket-qua/`: Thống kê bảng đúng/sai và precision trong `ket-qua/check_report.md`; điền toàn bộ 15 dòng `sequence × camera` trong `ket-qua/qc6.csv`; lập bảng quyết định ở đơn vị nhỏ nhất kèm điều kiện trong `ket-qua/decision.md`; chuẩn bị số liệu Slide 2 & Slide 5; xác nhận cờ trên máy CVAT `sequence_04`.
+- Kết quả QC6: `Release` cho các camera sạch; `Hold` cho `sequence_01/cam03`, `sequence_03/cam05` và các cờ hold-out `sequence_05`; `Rework` cho lỗi nhãn ở `sequence_01/track 3`, `sequence_03/track 2/4/6` và `sequence_04/track 5`. Mỗi dòng Hold/Rework có số liệu và điều kiện mở lại.
+- Bằng chứng trình bày: tạo [Slide 5 P4](slide5_p4.html), tóm tắt quyết định Release/Hold/Rework theo camera, track và đoạn frame nhỏ nhất; không Release toàn bộ khi vẫn còn lỗi cục bộ hoặc hold-out chưa xác nhận.
 
 ## 4. Exit ticket (3 câu)
 
