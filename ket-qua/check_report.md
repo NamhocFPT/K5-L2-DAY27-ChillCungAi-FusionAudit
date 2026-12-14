@@ -1,6 +1,8 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 (Nhóm ChillCungAi)
 
-> Phụ trách: **P1 (Nguyễn Hoài Nam)** đã hoàn thành Mục 2 (Sequence sạch & lịch sử chỉnh ngưỡng/luật) và Mục 3 (Bảng độ lệch trung vị px Xe đỗ vs Xe chạy chuẩn Nhánh B); Cột `Đã xem / Đúng / Sai / Precision` ở Mục 1 điền theo 12 lượt trong `audit_log.csv` (7 lượt xác nhận + 5 lượt đối chứng, `reviewer = P3-AI`): **10/10 cờ đã xem, 10/10 đúng**.
+> **Phụ trách chính:** P4 – Nguyễn Quang Thức (`2A202603116`). **Phối hợp:** P1 – Nguyễn Hoài Nam cung cấp phần ngưỡng, sequence sạch và bảng độ lệch.
+
+> Phụ trách: **P1 (Nguyễn Hoài Nam)** đã hoàn thành Mục 2 (Sequence sạch & lịch sử chỉnh ngưỡng/luật) và Mục 3 (Bảng độ lệch trung vị px Xe đỗ vs Xe chạy chuẩn Nhánh B); P4 tái tổng hợp Mục 1 từ `flags_01..04.csv` và `audit_log.csv`. Audit log có 12 lượt (`reviewer = P3-AI`), trong đó 10 lượt gắn với cờ: **10/10 cờ đã xem, 10/10 đúng**.
 
 ## 1. Bảng Precision theo từng luật (Sequence 01–04)
 
