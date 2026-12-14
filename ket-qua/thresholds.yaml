@@ -1,14 +1,16 @@
 # Day 27 · ngưỡng của nhóm ChillCungAi (Phụ trách: P1 - Nguyễn Hoài Nam)
-# Yêu cầu labkit: giữ nguyên calib_deg: 0.5; điền lý do từ phân bố track_health_01..04.csv sau '# lý do:' cho đủ 6 khóa bắt buộc.
 calib_deg: 0.5          # tiêu chí lô, không đổi
-calib_min_frames: 3     # lý do: giữ tối thiểu 3 frame liên tiếp để tránh bắt nhiễu đơn frame; mọi track health đều có 20 frame
-moving_px: 6.0          # lý do: giữ khoảng trống đồng bộ trên 6 px để tách lệch thật khỏi dao động nhỏ; residual trung vị phần lớn 1.4–4.8 px
-moving_speed_ms: 1.0    # lý do:
-size_cv: 0.05           # lý do: phần lớn size_cv = 0; các đuôi dị biệt là 0.0208, 0.0210 và 0.1111, chọn 0.05 để tách nhóm bất thường
-yaw_jump_deg: 120       # lý do: toàn bộ track có max_yaw_jump_deg = 0° trừ một điểm 180° ở sequence_03 track 2, chọn 120°
-v_max_car_ms: 50        # lý do: speed_ms của toàn bộ 40 track chỉ khoảng 0.36–13.36 m/s, thấp hơn nhiều so với trần 50 m/s
-no_support_frames: 3    # lý do: yêu cầu thiếu điểm hỗ trợ liên tiếp ít nhất 3 frame để tránh cờ do mất điểm tức thời
+calib_min_frames: 3     # lý do: loại nhiễu ngắn <= 2 frame gần mép ảnh, bắt trọn 1 đoạn lệch calibration bền vững 12 frame trên sequence_01 cam03 (frame 8-19, trung vị 1.10 deg)
+moving_px: 5.5          # lý do: 220/220 frame trên 11/12 luồng camera không lỗi đồng bộ có chênh lệch chạy-đỗ <= 4.48 px (trung vị -0.95..1.45 px), tách hẳn sequence_03 cam05 có trung vị 9.7 px (max 13.79 px, frame 0-9)
+moving_speed_ms: 1.0    # lý do: phân bố speed_ms trong track_health_01..04.csv tách biệt hoàn toàn 25/41 track xe đỗ (0.00-0.75 m/s) khỏi 16/41 track xe chạy (6.77-13.36 m/s)
+size_cv: 0.05           # lý do: 40/41 track trong track_health_01..04.csv có size_cv <= 0.021 (38 track = 0.000, 2 track tráo ID = 0.0208-0.0210), tách riêng 1 track trôi kích thước thật sequence_01 track 3 có size_cv = 0.1111 (+25% chiều dài)
+yaw_jump_deg: 120       # lý do: 40/41 track trong track_health_01..04.csv có max_yaw_jump_deg = 0.0 deg, tách hẳn 1 track lật hướng ngược đầu sequence_03 track 2 nhảy 180.0 deg (frame 6-9)
+v_max_car_ms: 50        # lý do: 39/41 track có vận tốc tức thời giữa 2 frame liên tiếp <= 14.1 m/s (track_health max 13.36 m/s), tách hẳn 2 track tráo ID sequence_03 track 4 và 6 nhảy vọt 84.4-84.5 m/s tại frame 11-12
+no_support_frames: 3    # lý do: 40/41 track có 336-735 điểm LiDAR mỗi frame (0 đoạn rỗng ngắn), tách riêng 1 box ma sequence_04 track 90 có 0 điểm LiDAR (< 10 pts) suốt 8 frame liên tiếp (frame 4-11)
 min_points: 10
 match_gate_px: 120
+floating_m: 0.35        # Nhánh B - luật 1 (floating_box): 41/41 track thực hành có đáy hộp lệch mặt đất <= 0.102 m (P95 = 0.060 m), đặt 0.35 m không sinh cờ giả trên sequence_02 và bắt hộp bay/chìm trên hold-out
+min_fill_ratio: 0.85    # Nhánh B - luật 2 (lidar_underfill): 38/38 track sạch có tỉ lệ điểm LiDAR lấp đầy chiều dài hộp 0.983-1.000, tách hẳn 2 track kéo giãn hộp sai là sequence_01 track 3 (0.800) và sequence_04 track 5 (0.502)
+underfill_min_frames: 3
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, floating_box, lidar_underfill]

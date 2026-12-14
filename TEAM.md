@@ -15,9 +15,9 @@
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
 |   1 | Nguyễn Hoài Nam | 2A202603186 | 187205486+NamhocFPT@users.noreply.github.com | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố; máy CVAT `sequence_01`) |
-|   2 | Đỗ Hoàng Anh | 2A202603187 | 2A202603187@student.ai20k | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, điền `checked/correct`, khóa tag `lock-d27`; máy CVAT `sequence_02` & `sequence_05`) |
+|   2 | Đỗ Hoàng Anh | 2A202603187 | dohoanganh92004@gmail.com | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, điền `checked/correct`, khóa tag `lock-d27`; máy CVAT `sequence_02` & `sequence_05`) |
 |   3 | Nguyễn Quốc Thắng | 2A202603158 | 2A202603158@student.ai20k | P3 | Trưởng nhật ký kiêm Điều phối (độc quyền ghi `audit_log.csv` giữ quỹ 30 lượt, canh giờ, `group_report.md`, 5 slide `present.pdf`; máy CVAT `sequence_03`) |
-|   4 | Nguyễn Quang Thức | 2A202603116 | 2A202603116@student.ai20k | P4 | Trưởng QC (`check_report.md`, `qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số; máy CVAT `sequence_04`) |
+|   4 | Nguyễn Quang Thức | 2A202603116 | nguyenquangthuc.info@gmail.com | P4 | Trưởng QC (`check_report.md`, `qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số; máy CVAT `sequence_04`) |
 
 ### Phân máy CVAT local (`http://localhost:8080`)
 
