@@ -40,7 +40,7 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket
 - `sequence_02`: Release cả 3 camera: 0 cờ, kiểm ngẫu nhiên f10 `cam05` hộp khớp 2.0 px.
 - `sequence_03`: Release `cam03` (0 cờ). Hold `cam05` frame 0–9 (`SNS`/`PRC`, xe chạy lệch hơn xe đỗ 9.7 px): kiểm tra timestamp cam05 và xác nhận lại đoạn f0–9. Rework track 2 (yaw lật 180°, f6–9) và track 4/6 (tráo ID từ f12, 84 m/s) (`LBL`): sửa yaw và ID rồi chạy lại kiểm tra.
 - `sequence_04`: Release `cam03`, `cam05` (0 cờ). Rework track 5 frame 0–19 (`LBL`, hộp 9.50 m trong khi LiDAR chỉ 4.77 m = 50%) và box ma track 90 frame 4–11 (`MDL`, 0 điểm LiDAR suốt 8 frame): sửa kích thước track 5, xóa track 90.
-- `sequence_05`: Hold `cam01` frame 12–19 (`SNS`, bậc calibration 0.75°, đã xác nhận 15.8/16.5 px): hiệu chỉnh cam01 trước khi Release. Hold track 3 và track 8 từ frame 15 (`LBL`, implied speed 95/91 m/s, đã xác nhận tráo ID): tách lại ID rồi chạy lại kiểm tra.
+- `sequence_05`: Hold `cam01` frame 12–19 (`SNS`, bậc calibration 0.75°, đã xác nhận 15.8/16.5 px): hiệu chỉnh cam01 trước khi Release. Rework track 3/8 frame 14–15 trên `cam05` (`LBL`, implied speed 95/91 m/s, đã xác nhận tráo ID): sửa ID rồi chạy lại luật. Release `cam03` (không có cờ).
 
 ## 5. Sử dụng AI (coach cho phép, ghi rõ theo yêu cầu)
 
