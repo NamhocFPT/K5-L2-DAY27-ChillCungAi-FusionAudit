@@ -11,9 +11,16 @@
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định (Sequence 01–04)
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml` ([TODO-T3: tóm tắt ngắn gọn 6 ngưỡng đã chốt])
-- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md` ([TODO-T3: tóm tắt tổng cờ đúng / đã xem và camera nào bị calib hay đồng bộ])
-- Quỹ lượt mở ảnh đã dùng: `[TODO-T5: ghi số lượt đã dùng] / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`)
+- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`. Mỗi ngưỡng đặt vào khoảng trống giữa cụm bình thường và đuôi dị biệt của 41 track trong `track_health_01..04.csv`:
+  - `calib_deg: 0.5` (cố định, ≈ 9 px ở tâm ảnh) · `calib_min_frames: 3` (bắt đoạn lệch 12 frame `sequence_01 cam03` f8–19, bỏ nhiễu ≤ 2 frame).
+  - `moving_px: 5.5`: 11/12 luồng camera có chênh lệch chạy–đỗ ≤ 4.48 px; `sequence_03 cam05` tách hẳn với 9.7 px.
+  - `size_cv: 0.05`: 40/41 track ≤ 0.021; chỉ `sequence_01` track 3 = 0.1111.
+  - `yaw_jump_deg: 120`: 40/41 track = 0°; chỉ `sequence_03` track 2 nhảy 180°.
+  - `v_max_car_ms: 50`: tốc độ thật lớn nhất 13.36 m/s; `sequence_03` track 4 và 6 nhảy 84 m/s.
+  - `no_support_frames: 3`: 40/41 track có 336–735 điểm LiDAR/frame; `sequence_04` track 90 có 0 điểm suốt 8 frame.
+  - Nhánh B thêm 2 luật: `floating_box` (`floating_m: 0.35`, 41/41 track đáy hộp lệch mặt đất ≤ 0.102 m) và `lidar_underfill` (`min_fill_ratio: 0.85`, track sạch 0.983–1.000).
+- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`. Bộ kiểm tra báo **10 cờ** trên 8 luật bật: `sequence_01` 3 cờ, `sequence_02` 0 cờ (sequence sạch), `sequence_03` 4 cờ, `sequence_04` 3 cờ. Đã xem **10/10 cờ**, đúng **10/10**: `calib_step` 1/1, `moving_only` 1/1, `size_plausible` 1/1, `size_drift` 1/1, `yaw_flip` 1/1, `implied_speed` 2/2, `no_support` 1/1, `lidar_underfill` 2/2 (`floating_box` 0 cờ). Chi tiết mỗi lượt ở `ket-qua/audit_log.csv`; P4 đối chiếu và chốt trong `check_report.md`. Hai lỗi cảm biến tách được bằng xe đỗ vs xe chạy: `sequence_01 cam03` lệch **calibration** từ frame 8 (xe đỗ 18.7 px, xe chạy 20.5 px); `sequence_03 cam05` lệch **đồng bộ** f0–9 (xe đỗ 2.0 px, xe chạy 14.9 px).
+- Quỹ lượt mở ảnh đã dùng (T3): `12 / 30` lượt: 7 lượt xác nhận cờ + 5 lượt đối chứng (frame trước lỗi cho calib_step, yaw_flip, implied_speed; frame sau lỗi cho moving_only; 1 lượt kiểm ngẫu nhiên `sequence_02` sạch). Theo sequence: 01 = 3, 02 = 1, 03 = 6, 04 = 2; không track nào quá 2 lượt; còn 18 lượt cho `sequence_05` (chi tiết trong `ket-qua/audit_log.csv`)
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
@@ -31,7 +38,13 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket
 - `sequence_04`: [TODO-T5: P4 điền tóm tắt Release / Hold / Rework theo đơn vị nhỏ nhất + điều kiện]
 - `sequence_05`: [TODO-T5: P4 điền tóm tắt Release / Hold / Rework theo đơn vị nhỏ nhất + điều kiện]
 
-## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
+## 5. Sử dụng AI (coach cho phép, ghi rõ theo yêu cầu)
+
+- CVAT local của P3 đang ở bản 2.82 (chưa chiếu cuboid 3D lên ảnh). AI (Claude) dựng hình chiếu cuboid + điểm LiDAR lên ảnh camera bằng `scripts/day27_geometry.py` (calibration theo từng frame trong `calib_log.json`), xem 12 lượt ảnh và đề xuất `finding`. Các dòng này ghi `reviewer = P3-AI` trong `ket-qua/audit_log.csv` và tính vào quỹ 30 lượt.
+- Cách nhóm kiểm lại: mỗi `finding` đối chiếu với độ lệch px do `fusion_checks_l2.py` tính và với tọa độ/yaw trong `labels.json`; P1 có thể xem lại cùng (seq, frame, cam) trên CVAT local (xem lại ảnh đã mở không tốn lượt).
+- AI cũng hỗ trợ soạn nháp báo cáo nhóm, báo cáo P3 và khung slide; số liệu đều lấy từ tệp trong `ket-qua/`.
+
+## 6. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
 - Chi tiết đóng góp cá nhân và Exit ticket nằm trong 4 tệp báo cáo cá nhân:
   - `report/team/2A202603186_NguyenHoaiNam.md` (`P1` — Trưởng guideline)
