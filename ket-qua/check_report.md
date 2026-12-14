@@ -1,6 +1,6 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 (Nhóm ChillCungAi)
 
-> Phụ trách: **P1 (Nguyễn Hoài Nam)** đã hoàn thành Mục 2 (Sequence sạch & lịch sử chỉnh ngưỡng/luật) và Mục 3 (Bảng độ lệch trung vị px Xe đỗ vs Xe chạy chuẩn Nhánh B); **P4 (Nguyễn Quang Thức)** điền nốt cột `Đã xem / Đúng / Sai / Precision` ở Mục 1 khớp với `audit_log.csv` trước phút 80.
+> Phụ trách: **P1 (Nguyễn Hoài Nam)** đã hoàn thành Mục 2 (Sequence sạch & lịch sử chỉnh ngưỡng/luật) và Mục 3 (Bảng độ lệch trung vị px Xe đỗ vs Xe chạy chuẩn Nhánh B); Cột `Đã xem / Đúng / Sai / Precision` ở Mục 1 điền theo 12 lượt trong `audit_log.csv` (7 lượt xác nhận + 5 lượt đối chứng, `reviewer = P3-AI`): **10/10 cờ đã xem, 10/10 đúng**.
 
 ## 1. Bảng Precision theo từng luật (Sequence 01–04)
 
@@ -8,15 +8,15 @@
 
 | Luật | Sequence có cờ | Tổng cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú chi tiết vị trí cờ |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| `calib_step` | `sequence_01` | 1 | [P4 điền] | [P4 điền] | [P4 điền] | [vd: 1/1] | `seq01 cam03` frame `8–19` (`1.10 deg` ≈ `19.3 px`) |
-| `moving_only` | `sequence_03` | 1 | [P4 điền] | [P4 điền] | [P4 điền] | [vd: 1/1] | `seq03 cam05` frame `0–9` (`moving-static 9.7 px`, xe chạy gần lệch tới frame 15) |
-| `size_plausible` | `sequence_04` | 1 | [P4 điền] | [P4 điền] | [P4 điền] | [vd: 1/1] | `seq04 track 5` frame `0–19` (`l=9.50 m > 6.0 m`, thân xe thật LiDAR chỉ `4.77 m`) |
-| `size_drift` | `sequence_01` | 1 | [P4 điền] | [P4 điền] | [P4 điền] | [vd: 1/1] | `seq01 track 3` frame `10–19` (`l` phình `+25%` từ `4.35 m` lên `5.44 m`, `size_cv=0.1111`) |
-| `yaw_flip` | `sequence_03` | 1 | [P4 điền] | [P4 điền] | [P4 điền] | [vd: 1/1] | `seq03 track 2` frame `6–9` (`yaw` lật `180.0 deg` từ `-180°` sang `0°`) |
-| `implied_speed` | `sequence_03` | 2 | [P4 điền] | [P4 điền] | [P4 điền] | [vd: 2/2] | `seq03 track 4` & `track 6` frame `11–12` (`84 m/s` do tráo ID 2 xe đỗ cách `8.4 m`) |
-| `no_support` | `sequence_04` | 1 | [P4 điền] | [P4 điền] | [P4 điền] | [vd: 1/1] | `seq04 track 90` frame `4–11` (`0` điểm LiDAR suốt 8 frame — box ma) |
+| `calib_step` | `sequence_01` | 1 | 1 | 1 | 0 | 1/1 | `seq01 cam03` frame `8–19` (`1.10 deg` ≈ `19.3 px`) |
+| `moving_only` | `sequence_03` | 1 | 1 | 1 | 0 | 1/1 | `seq03 cam05` frame `0–9` (`moving-static 9.7 px`, xe chạy gần lệch tới frame 15) |
+| `size_plausible` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | `seq04 track 5` frame `0–19` (`l=9.50 m > 6.0 m`, thân xe thật LiDAR chỉ `4.77 m`) |
+| `size_drift` | `sequence_01` | 1 | 1 | 1 | 0 | 1/1 | `seq01 track 3` frame `10–19` (`l` phình `+25%` từ `4.35 m` lên `5.44 m`, `size_cv=0.1111`) |
+| `yaw_flip` | `sequence_03` | 1 | 1 | 1 | 0 | 1/1 | `seq03 track 2` frame `6–9` (`yaw` lật `180.0 deg` từ `-180°` sang `0°`) |
+| `implied_speed` | `sequence_03` | 2 | 2 | 2 | 0 | 2/2 | `seq03 track 4` & `track 6` frame `11–12` (`84 m/s` do tráo ID 2 xe đỗ cách `8.4 m`) |
+| `no_support` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | `seq04 track 90` frame `4–11` (`0` điểm LiDAR suốt 8 frame — box ma) |
 | `floating_box` *(Nhánh B)* | Không có (`01..04`) | 0 | 0 | 0 | 0 | 0/0 | Đáy hộp lệch `<= 0.102 m < 0.35 m` trên cả 4 sequence (0 cờ giả, bảo vệ hold-out) |
-| `lidar_underfill` *(Nhánh B)* | `sequence_01`, `sequence_04` | 2 | [P4 điền] | [P4 điền] | [P4 điền] | [vd: 2/2] | `seq01 track 3` f`10–19` (`fill 80%`) & `seq04 track 5` f`0–19` (`fill 50% < 85%`) |
+| `lidar_underfill` *(Nhánh B)* | `sequence_01`, `sequence_04` | 2 | 2 | 2 | 0 | 2/2 | `seq01 track 3` f`10–19` (`fill 80%`) & `seq04 track 5` f`0–19` (`fill 50% < 85%`) |
 
 ## 2. Nhận xét Sequence sạch và lịch sử tinh chỉnh ngưỡng / luật
 
