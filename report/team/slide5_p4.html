@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slide 5 · Quyết định QC Day 27</title>
+  <style>
+    :root { --ink:#172033; --muted:#657086; --line:#dbe2ec; --bg:#f6f8fb; --green:#147d52; --amber:#a56400; --red:#b42318; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font:16px/1.35 "Segoe UI",Arial,sans-serif; }
+    main { width:1280px; min-height:720px; margin:0 auto; padding:42px 56px 34px; background:white; }
+    header { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:4px solid #1d5fa7; padding-bottom:18px; }
+    h1 { margin:0; font-size:35px; letter-spacing:-.5px; }
+    .sub { margin-top:7px; color:var(--muted); font-size:16px; }
+    .owner { text-align:right; color:var(--muted); font-size:14px; }
+    .owner strong { display:block; color:var(--ink); font-size:17px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; }
+    .card { border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fff; box-shadow:0 2px 8px #1720330c; }
+    .card h2 { margin:0 0 10px; font-size:20px; }
+    .card p { margin:6px 0; color:#3e4a5e; }
+    .tag { display:inline-block; min-width:80px; text-align:center; border-radius:999px; padding:4px 10px; font-weight:700; font-size:13px; margin-right:8px; }
+    .release { background:#dff5e9; color:var(--green); }
+    .hold { background:#fff0cc; color:var(--amber); }
+    .rework { background:#ffe1df; color:var(--red); }
+    table { width:100%; border-collapse:collapse; margin-top:22px; font-size:14px; }
+    th { text-align:left; background:#edf3fa; color:#33445d; padding:10px 9px; }
+    td { border-bottom:1px solid var(--line); padding:9px; vertical-align:top; }
+    td:first-child { white-space:nowrap; font-weight:700; }
+    .evidence { color:#39465b; }
+    footer { display:flex; justify-content:space-between; align-items:center; margin-top:18px; color:var(--muted); font-size:13px; }
+    .legend span { margin-right:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Quyết định QC theo đơn vị nhỏ nhất</h1>
+        <div class="sub">Slide 5 · Release / Hold / Rework · Day 27 — ChillCungAi</div>
+      </div>
+      <div class="owner"><strong>P4 · Nguyễn Quang Thức</strong>2A202603116</div>
+    </header>
+
+    <section class="grid">
+      <article class="card"><h2><span class="tag release">Release</span> Phần sạch</h2><p><b>sequence_01 cam05</b></p><p><b>sequence_02 cam01/cam03/cam05</b> — 0 cờ trên sequence sạch.</p><p><b>sequence_03 cam03</b></p><p><b>sequence_04 cam03/cam05</b></p></article>
+      <article class="card"><h2><span class="tag hold">Hold</span> Cần xác nhận / sửa điều kiện</h2><p><b>seq01 cam03 f8–19</b> — calibration step 1.10° · <b>SNS</b></p><p><b>seq03 cam05 f0–9</b> — moving-static 9.7 px · <b>SNS</b></p><p><b>seq05 cam01/cam03/cam05</b> — hold-out chưa đủ bằng chứng để Release.</p></article>
+      <article class="card"><h2><span class="tag rework">Rework</span> Sửa nhãn rồi chạy lại</h2><p><b>seq01 cam01, track 3 f10–19</b> — size_cv 0.1111, fill 80% · <b>LBL</b></p><p><b>seq03 cam01, track 2/4/6 f6–12</b> — yaw flip 180°, implied speed 84 m/s · <b>LBL</b></p><p><b>seq04 cam01, track 5 f0–19</b> — box 9.50 m, LiDAR span 4.77 m (50%) · <b>LBL</b></p></article>
+      <article class="card"><h2>Điều kiện bàn giao</h2><p>Hộp phải khớp thân xe và điểm LiDAR; ID/yaw không nhảy; tốc độ suy ra về mức xe hợp lý.</p><p>Calibration/sync phải được kiểm tra lại trên đúng đoạn frame trước khi chuyển sang <b>Release</b>.</p></article>
+    </section>
+
+    <table>
+      <thead><tr><th>Đơn vị</th><th>Quyết định</th><th>Bằng chứng</th><th>Điều kiện mở lại</th></tr></thead>
+      <tbody>
+        <tr><td>seq01 · cam03 · f8–19</td><td><span class="tag hold">Hold</span></td><td>1.10° calibration step (~19 px)</td><td>Hiệu chỉnh cam03, chạy lại projection.</td></tr>
+        <tr><td>seq03 · cam05 · f0–9</td><td><span class="tag hold">Hold</span></td><td>moving-static 9.7 px</td><td>Kiểm tra đồng bộ cam05.</td></tr>
+        <tr><td>seq05 · cam01/cam03/cam05</td><td><span class="tag hold">Hold</span></td><td>0.75°; 95 m/s; 91 m/s</td><td>Xác nhận hold-out bằng CVAT trước Release.</td></tr>
+        <tr><td>seq01/03/04 · đơn vị lỗi</td><td><span class="tag rework">Rework</span></td><td>LBL: box kéo dài, yaw flip, tráo ID</td><td>Sửa label/ID/yaw rồi chạy lại luật.</td></tr>
+      </tbody>
+    </table>
+    <footer><div class="legend"><span>🟢 Release</span><span>🟡 Hold</span><span>🔴 Rework</span></div><div>Quyết định theo camera / track / đoạn frame, không Hold cả sequence khi chỉ một phần lỗi.</div></footer>
+  </main>
+</body>
+</html>
