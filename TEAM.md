@@ -33,9 +33,9 @@ Một sequence chỉ nằm trên một máy CVAT; ai cần xem ảnh của seque
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: [TODO-T1: P1 điền track_id xe đỗ ở frame 0 sequence_01 và nhận xét LiDAR - Ảnh - Cuboid]
-- Xe chạy track: [TODO-T1: P1 điền track_id xe chạy ở frame 0 sequence_01 và nhận xét LiDAR - Ảnh - Cuboid]
-- Nhân chứng đang bất đồng (nếu có): [TODO-T1: P1 điền nguồn đang bất đồng ở cam01/cam03/cam05 tại frame 0]
+- Xe đỗ track: `track 4` (`speed_ms = 0.36 m/s`, đứng yên tại `y = 4.8 m`, chứa `372` điểm LiDAR, lệch chiếu `cam01: 1.6 px`, `cam03: 1.3 px`, `cam05: 2.9 px`) và `track 5` (`speed_ms = 0.46 m/s`, `379` điểm LiDAR, khớp `cam01: 0.6 px`, `cam05: 0.7 px`).
+- Xe chạy track: `track 10` (`speed_ms = 13.36 m/s`, làn `y = 1.8 m`, chứa `383` điểm LiDAR, khớp trên cả 3 camera `cam01: 1.6 px`, `cam03: 1.1 px`, `cam05: 1.0 px`) và `track 7` (`speed_ms = 13.05 m/s`, `380` điểm LiDAR, khớp `cam01: 0.8 px`, `cam03: 3.0 px`, `cam05: 2.3 px`).
+- Nhân chứng đang bất đồng (nếu có): Tại đúng **frame 0** của `sequence_01`, cả ba nhân chứng (Ảnh camera, Điểm LiDAR, Cuboid 3D) đều **đồng thuận** trên cả `cam01, cam03, cam05` (hộp ôm khít điểm LiDAR, sai số hình chiếu `<= 3.0 px`). Sự bất đồng trên `sequence_01` bắt đầu xuất hiện từ **frame 8** ở hình chiếu `cam03` (cả xe đỗ lẫn xe chạy nhảy bậc lệch ~`18.7–20.5 px` do lệch calibration) và từ **frame 10** ở nhãn cuboid của `track 3` (chiều dài `l` phình +25% từ `4.35 m` lên `5.44 m` vượt khỏi cụm điểm LiDAR).
 
 ## Cá nhân
 

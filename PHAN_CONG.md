@@ -151,3 +151,34 @@
 4. **Vượt trần ngân sách mở ảnh:** Tổng `<= 30` dòng, mỗi `(seq, track_id)` `<= 3` dòng, mỗi `seq` `<= 10` dòng.
 5. **Sai chính tả trong `qc6.csv`:** `verdict` chỉ nhận `Release` / `Hold` / `Rework` (viết hoa chữ đầu); `sync_signature` chỉ nhận `co` / `khong` / `chua_kiem`; mọi dòng `Hold` hoặc `Rework` bắt buộc có `condition`, và nếu `sync_signature != chua_kiem` thì bắt buộc có `main_root_cause` thuộc `LBL` / `MDL` / `SNS` / `PRC`.
 6. **Lọt file cấm vào Git:** Trước mọi lần commit, gõ `git status --short` để chắc chắn không có `.pcd`, `.bin`, `.jpg`, `.png`, `.zip`, `.xml` nào bị stage.
+
+---
+
+## 5. Nội Dung Slide 1, Slide 3 & Danh Sách Cờ `sequence_01` (P1 Đã Hoàn Thành Sẵn Cho P2/P3/P4)
+
+### 5.1. Dữ liệu cho Slide 1 (`P3` đưa vào `ket-qua/present.pdf`) — Ngưỡng Đã Khóa & Lý Do Từ Phân Bố
+- **Tiêu chí lô giữ cố định:** `calib_deg = 0.5°` (`≈ 9 px` tại tâm ảnh với `fx = fy = 1000 px`).
+- **6 ngưỡng bắt buộc + 2 ngưỡng Nhánh B (rút từ `track_health_01..04.csv`, `N = 41` track, `12` luồng camera):**
+  - `calib_min_frames = 3`: Loại nhiễu mép ảnh `<= 2` frame, bắt trọn bậc thang `12` frame trên `seq01 cam03` (`f8–19`, `1.10°`).
+  - `moving_px = 5.5 px`: `220/220` frame trên `11/12` camera không lỗi đồng bộ có `moving - static <= 4.48 px`; tách hẳn `seq03 cam05` (`9.7 px`, cực đại `13.79 px` ở `f0–9`).
+  - `size_cv = 0.05`: `40/41` track có `size_cv <= 0.021` (loại nhiễu `0.021` của cặp tráo ID `seq03 T4/T6`), bắt đúng `1/41` track trôi kích thước `seq01 T3` (`size_cv = 0.1111`, `+25%`).
+  - `yaw_jump_deg = 120°`: `40/41` track `= 0.0°`, tách `1/41` track lật hướng `seq03 T2` (`180.0°` ở `f6–9`).
+  - `v_max_car_ms = 50 m/s`: `39/41` track `<= 14.1 m/s`, tách `2/41` track tráo ID `seq03 T4 & T6` (`84.4–84.5 m/s` ở `f11–12`).
+  - `no_support_frames = 3`: `40/41` track luôn có `336–735 pts/frame`, tách `1/41` box ma `seq04 T90` (`0 pts` suốt `8` frame `f4–11`).
+  - **2 luật Nhánh B (`0` cờ giả trên sequence sạch `sequence_02`):** `floating_box` (`floating_m = 0.35 m`, 41/41 track lệch đáy `<= 0.102 m`) & `lidar_underfill` (`min_fill_ratio = 0.85`, 38/38 track sạch đạt `0.983–1.000`, bắt `seq01 T3 = 0.800` và `seq04 T5 = 0.502`).
+
+### 5.2. Dữ liệu cho Slide 3 (`P3` đưa vào `ket-qua/present.pdf`) — Tách Calibration (`SNS`) vs Đồng Bộ (`SNS/PRC`)
+- **Nguyên lý:** So độ lệch trung vị (px) giữa **Xe đỗ (`<= 1.0 m/s`)** và **Xe chạy (`> 1.0 m/s`)** trên cùng camera, cùng đoạn frame:
+  - **`sequence_01 · cam03` (Frame `8–19` vs Frame `0–7`):**
+    - Frame `0–7`: Xe đỗ `1.6 px` | Xe chạy `3.1 px` → **Khớp**.
+    - Frame `8–19`: Xe đỗ nhảy lên **`18.7 px`** (`track 4`) | Xe chạy nhảy lên **`20.5 px`** (`track 10`) → **Cả hai nhóm lệch ngang nhau (~19–21 px ≈ 1.10°) dạng bậc thang giữ nguyên** ⇒ **Lệch Calibration (`SNS`) từ frame 8**.
+  - **`sequence_03 · cam05` (Frame `0–9` / `0–15`):**
+    - Xe đỗ giữ khớp **`2.0 px`** (`track 3`), trong khi Xe chạy lệch mạnh **`14.9 px`** trung vị (riêng xe chạy gần `track 10` lệch **`79.8 px`**, `moving - static = 9.7 px`) ⇒ **Lệch Đồng bộ thời gian (`SNS` / `PRC`) trên `cam05`**.
+  - **`sequence_02` (Cả 3 camera):** Xe đỗ `1.6–2.1 px` | Xe chạy `2.3–3.1 px` ⇒ **Chuẩn đối chứng sạch (`0` cờ)**.
+
+### 5.3. Ba Cờ Cần Mở Xác Nhận Trên Máy `P1` (`sequence_01`) — Nhắc `P3` Ghi `audit_log.csv`
+Trên `sequence_01` có tổng cộng **3 cờ** (chỉ tốn **2–3 lượt mở ảnh** để xác nhận hết 100% cờ của `sequence_01`):
+1. `sequence_01,8,4,cam03,P1,"xác nhận cờ calib_step cam03 f8-19 trên xe đỗ","khung cuboid xe đỗ track 4 và cả bãi xe lệch ~19 px trên cam03 từ f8 trong khi LiDAR vẫn khít -> đúng lỗi calib SNS"`
+2. `sequence_01,8,10,cam03,P1,"đối chiếu xe chạy cùng frame 8 cam03 để tách calib vs đồng bộ","cùng ảnh f8 cam03 đã mở: xe chạy track 10 cũng lệch ~20.5 px cùng hướng với xe đỗ -> khẳng định calib SNS"` *(Mẹo: cùng tổ hợp `(sequence_01, frame 8, cam03)` đã mở ở lượt 1 nên tiết kiệm tối đa mắt người!)*
+3. `sequence_01,12,3,cam01,P1,"xác nhận cờ size_drift và lidar_underfill track 3 f10-19","hộp 3D track 3 dài 5.44m phình dư ~1.1m khoảng trống so với cụm điểm LiDAR thân xe 4.35m (fill 80%) -> đúng lỗi nhãn LBL"`
+

@@ -17,12 +17,13 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from day27_geometry import points_in_box, project_box, read_pcd_xyz, velo_to_cam
+from day27_geometry import euler_xyz, points_in_box, project_box, read_pcd_xyz, velo_to_cam
 
 DEFAULTS = {
-    "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
+    "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 5.5, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
     "min_points": 10, "match_gate_px": 120,
+    "floating_m": 0.35, "min_fill_ratio": 0.85, "underfill_min_frames": 3,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
@@ -201,6 +202,64 @@ def no_support(ctx):
                 bad.append(row["frame"])
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+@rule("floating_box")
+def floating_box(ctx):
+    """Branch B rule 1: cuboid bottom floating above or sunken below the local road plane."""
+    th, out = ctx["th"], []
+    tol = float(th.get("floating_m", 0.35))
+    all_bottoms = [o["z"] - o["h"] / 2.0 for fr in ctx["labels"] for o in fr["objects"]]
+    if not all_bottoms:
+        return out
+    seq_ground = float(np.median(all_bottoms))
+    frame_ground = {}
+    for fr in ctx["labels"]:
+        bots = [o["z"] - o["h"] / 2.0 for o in fr["objects"]]
+        frame_ground[fr["frame"]] = float(np.median(bots)) if len(bots) >= 3 else seq_ground
+    for tid, rows in ctx["tracks"].items():
+        offsets = {r["frame"]: (r["z"] - r["h"] / 2.0) - frame_ground.get(r["frame"], seq_ground) for r in rows}
+        bad = [f for f, dz in offsets.items() if abs(dz) > tol]
+        for start, end in runs(bad):
+            worst_f = max(range(start, end + 1), key=lambda f: abs(offsets.get(f, 0.0)))
+            dz = offsets[worst_f]
+            out.append(flag(ctx, "label", "floating_box",
+                            f"bottom dz={dz:+.2f} m vs ground", "", tid, start, end))
+    return out
+
+
+@rule("lidar_underfill")
+def lidar_underfill(ctx):
+    """Branch B rule 2: cuboid length stretched far beyond the enclosed LiDAR point cluster."""
+    th, out = ctx["th"], []
+    min_fill = float(th.get("min_fill_ratio", 0.85))
+    min_len = int(th.get("underfill_min_frames", 3))
+    min_pts = int(th.get("min_points", 10))
+    clouds = {}
+    for tid, rows in ctx["tracks"].items():
+        fills = {}
+        for r in rows:
+            fidx = r["frame"]
+            if fidx not in clouds:
+                clouds[fidx] = read_pcd_xyz(ctx["dir"] / f"lidar/{fidx:06d}.pcd")
+            cloud = clouds[fidx]
+            above = cloud[cloud[:, 2] > r["z"] - r["h"] / 2.0 + 0.2]
+            rot = euler_xyz(0.0, 0.0, r["yaw"])
+            local = (above - [r["x"], r["y"], r["z"]]) @ rot
+            half = np.array([r["l"], r["w"], r["h"]]) / 2.0 + 0.05
+            inside = local[(np.abs(local) <= half).all(1)]
+            if len(inside) >= min_pts and r["l"] > 1e-3:
+                span_l = float(inside[:, 0].max() - inside[:, 0].min())
+                ratio = span_l / float(r["l"])
+                if ratio < min_fill:
+                    fills[fidx] = (ratio, span_l, float(r["l"]))
+        for start, end in runs(fills.keys(), min_len):
+            worst_ratio, span_l, box_l = min((fills[f] for f in range(start, end + 1) if f in fills),
+                                             key=lambda x: x[0])
+            out.append(flag(ctx, "label", "lidar_underfill",
+                            f"LiDAR span {span_l:.2f}m / box {box_l:.2f}m ({worst_ratio:.0%})",
+                            "", tid, start, end))
     return out
 
 
