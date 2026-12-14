@@ -16,9 +16,9 @@
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: Quản lý và trực tiếp ghi toàn bộ các dòng trong `ket-qua/audit_log.csv` (đảm bảo `<= 30` lượt tổng, `<= 3` lượt/track, `<= 10` lượt/seq, đủ `track_id`, `reason`, `finding`); biên soạn `report/team/group_report.md` và xuất 5 slide `ket-qua/present.pdf`; xác nhận cờ trên máy CVAT `sequence_03`.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: Ghi toàn bộ 16 dòng `ket-qua/audit_log.csv` (16/30 lượt; theo seq 3/1/6/2/4, tối đa 2 lượt mỗi track; xác nhận 10/10 cờ seq01–04 và 3/3 cờ hold-out, đủ `track_id`, `reason`, `finding`); biên soạn `report/team/group_report.md` và xuất 5 slide `ket-qua/present.pdf`; xác nhận cờ trên máy CVAT `sequence_03`.
 
-- Sử dụng AI (coach cho phép, ghi rõ theo yêu cầu): AI (Claude) được dùng để (1) dựng hình chiếu cuboid + điểm LiDAR lên ảnh camera bằng `scripts/day27_geometry.py` với calibration theo từng frame (thay cho CVAT local đang ở bản 2.82, chưa chiếu cuboid 3D lên ảnh), (2) xem 12 lượt ảnh và đề xuất `finding`, (3) soạn nháp các mục trong báo cáo này. Mọi lượt AI xem đều ghi `reviewer = P3-AI` trong `audit_log.csv` và nằm trong quỹ 30 lượt. Cách kiểm lại: mỗi `finding` được đối chiếu với con số độ lệch px tính từ `fusion_checks_l2.py` và với tọa độ/yaw trong `labels.json` (ví dụ T4/T6 đổi x giữa f11 và f12, yaw T2 đổi giữa f5 và f6).
+- Sử dụng AI (coach cho phép, ghi rõ theo yêu cầu): AI (Claude) được dùng để (1) dựng hình chiếu cuboid + điểm LiDAR lên ảnh camera bằng `scripts/day27_geometry.py` với calibration theo từng frame (thay cho CVAT local đang ở bản 2.82, chưa chiếu cuboid 3D lên ảnh), (2) xem 16 lượt ảnh (12 ở T3, 4 ở T4 trên `sequence_05`) và đề xuất `finding`, (3) soạn nháp các mục trong báo cáo này. Mọi lượt AI xem đều ghi `reviewer = P3-AI` trong `audit_log.csv` và nằm trong quỹ 30 lượt. Cách kiểm lại: mỗi `finding` được đối chiếu với con số độ lệch px tính từ `fusion_checks_l2.py` và với tọa độ/yaw trong `labels.json` (ví dụ T4/T6 đổi x giữa f11 và f12, yaw T2 đổi giữa f5 và f6).
 
 ## 4. Exit ticket (3 câu)
 
