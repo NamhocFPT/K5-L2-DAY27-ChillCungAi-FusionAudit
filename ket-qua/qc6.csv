@@ -1,16 +1,16 @@
 seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
-sequence_01,cam01,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_01,cam03,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_01,cam05,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_02,cam01,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_02,cam03,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_02,cam05,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_03,cam01,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_03,cam03,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_03,cam05,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_04,cam01,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_04,cam03,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_04,cam05,,chua_kiem,0,0,,Hold,Can kiem dinh tren goi du lieu thuc hanh
-sequence_05,cam01,,chua_kiem,0,0,,Hold,Chi kiem dinh sau khi khoa tag lock-d27
-sequence_05,cam03,,chua_kiem,0,0,,Hold,Chi kiem dinh sau khi khoa tag lock-d27
-sequence_05,cam05,,chua_kiem,0,0,,Hold,Chi kiem dinh sau khi khoa tag lock-d27
+sequence_01,cam01,,chua_kiem,2,0,LBL,Rework,Track 3 bi keo dai: size_cv=0.1111 va LiDAR fill=80%; sua label track 3 frame 10-19
+sequence_01,cam03,8-19,chua_kiem,1,0,SNS,Hold,Calibration nhay 1.10 deg tu frame 8-19; hieu chinh cam03 roi kiem lai
+sequence_01,cam05,,chua_kiem,0,0,,Release,
+sequence_02,cam01,,chua_kiem,0,0,,Release,
+sequence_02,cam03,,chua_kiem,0,0,,Release,
+sequence_02,cam05,,chua_kiem,0,0,,Release,
+sequence_03,cam01,,chua_kiem,3,0,LBL,Rework,Yaw flip 180 deg va implied_speed 84 m/s do trao ID; sua track 2, 4, 6 roi chay lai
+sequence_03,cam03,,chua_kiem,0,0,,Release,
+sequence_03,cam05,0-9,chua_kiem,1,0,SNS,Hold,Moving-static=9.7 px; kiem tra dong bo cam05 va xac nhan lai frame 0-9
+sequence_04,cam01,,chua_kiem,2,0,LBL,Rework,Track 5 co box l=9.50 m va LiDAR span=4.77 m (50%); sua label track 5 frame 0-19
+sequence_04,cam03,,chua_kiem,0,0,,Release,
+sequence_04,cam05,,chua_kiem,0,0,,Release,
+sequence_05,cam01,12-19,chua_kiem,0,0,,Hold,Hold-out co calib_step=0.75 deg; can xac nhan bang mat truoc khi Release
+sequence_05,cam03,14-15,chua_kiem,0,0,,Hold,Hold-out co implied_speed 95 m/s; can kiem tra track 3 va sua ID neu xac nhan
+sequence_05,cam05,14-15,chua_kiem,0,0,,Hold,Hold-out co implied_speed 91 m/s; can kiem tra track 8 va sua ID neu xac nhan
