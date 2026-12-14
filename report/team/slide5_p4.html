@@ -43,8 +43,8 @@
 
     <section class="grid">
       <article class="card"><h2><span class="tag release">Release</span> Phần sạch</h2><p><b>sequence_01 cam05</b></p><p><b>sequence_02 cam01/cam03/cam05</b> — 0 cờ trên sequence sạch.</p><p><b>sequence_03 cam03</b></p><p><b>sequence_04 cam03/cam05</b></p></article>
-      <article class="card"><h2><span class="tag hold">Hold</span> Cần xác nhận / sửa điều kiện</h2><p><b>seq01 cam03 f8–19</b> — calibration step 1.10° · <b>SNS</b></p><p><b>seq03 cam05 f0–9</b> — moving-static 9.7 px · <b>SNS</b></p><p><b>seq05 cam01/cam03/cam05</b> — hold-out chưa đủ bằng chứng để Release.</p></article>
-      <article class="card"><h2><span class="tag rework">Rework</span> Sửa nhãn rồi chạy lại</h2><p><b>seq01 cam01, track 3 f10–19</b> — size_cv 0.1111, fill 80% · <b>LBL</b></p><p><b>seq03 cam01, track 2/4/6 f6–12</b> — yaw flip 180°, implied speed 84 m/s · <b>LBL</b></p><p><b>seq04 cam01, track 5 f0–19</b> — box 9.50 m, LiDAR span 4.77 m (50%) · <b>LBL</b></p></article>
+      <article class="card"><h2><span class="tag hold">Hold</span> Cần xử lý trước Release</h2><p><b>seq01 cam03 f8–19</b> — calibration step 1.10° · <b>SNS</b></p><p><b>seq03 cam05 f0–9</b> — moving-static 9.7 px · <b>SNS</b></p><p><b>seq05 cam01 f12–19</b> — calibration step 0.75°, đã xác nhận · <b>SNS</b></p></article>
+      <article class="card"><h2><span class="tag rework">Rework</span> Sửa nhãn/box rồi chạy lại</h2><p><b>seq01 cam01, track 3 f10–19</b> — size_cv 0.1111, fill 80% · <b>LBL</b></p><p><b>seq03 cam01, track 2/4/6 f6–12</b> — yaw flip 180°, implied speed 84 m/s · <b>LBL</b></p><p><b>seq04 cam01, track 5 + track 90</b> — 9.50 m/50% và 0 điểm hỗ trợ · <b>LBL/MDL</b></p><p><b>seq05 cam05, track 3/8 f14–15</b> — 95/91 m/s do tráo ID · <b>LBL</b></p></article>
       <article class="card"><h2>Điều kiện bàn giao</h2><p>Hộp phải khớp thân xe và điểm LiDAR; ID/yaw không nhảy; tốc độ suy ra về mức xe hợp lý.</p><p>Calibration/sync phải được kiểm tra lại trên đúng đoạn frame trước khi chuyển sang <b>Release</b>.</p></article>
     </section>
 
@@ -53,8 +53,10 @@
       <tbody>
         <tr><td>seq01 · cam03 · f8–19</td><td><span class="tag hold">Hold</span></td><td>1.10° calibration step (~19 px)</td><td>Hiệu chỉnh cam03, chạy lại projection.</td></tr>
         <tr><td>seq03 · cam05 · f0–9</td><td><span class="tag hold">Hold</span></td><td>moving-static 9.7 px</td><td>Kiểm tra đồng bộ cam05.</td></tr>
-        <tr><td>seq05 · cam01/cam03/cam05</td><td><span class="tag hold">Hold</span></td><td>0.75°; 95 m/s; 91 m/s</td><td>Xác nhận hold-out bằng CVAT trước Release.</td></tr>
-        <tr><td>seq01/03/04 · đơn vị lỗi</td><td><span class="tag rework">Rework</span></td><td>LBL: box kéo dài, yaw flip, tráo ID</td><td>Sửa label/ID/yaw rồi chạy lại luật.</td></tr>
+        <tr><td>seq04 · cam01 · track 90 f4–11</td><td><span class="tag rework">Rework</span></td><td>0 điểm hỗ trợ trong 8 frame · <b>MDL</b></td><td>Sửa/xóa box ma rồi chạy lại `no_support`.</td></tr>
+        <tr><td>seq05 · cam01 f12–19</td><td><span class="tag hold">Hold</span></td><td>Calibration step 0.75° đã xác nhận</td><td>Hiệu chỉnh cam01 rồi chạy lại projection.</td></tr>
+        <tr><td>seq05 · cam05 · track 3/8 f14–15</td><td><span class="tag rework">Rework</span></td><td>Implied speed 95/91 m/s do tráo ID</td><td>Sửa ID track 3/8 rồi chạy lại luật.</td></tr>
+        <tr><td>seq01/03/04 · đơn vị lỗi</td><td><span class="tag rework">Rework</span></td><td>LBL/MDL: box kéo dài, yaw flip, box ma</td><td>Sửa label/ID/yaw rồi chạy lại luật.</td></tr>
       </tbody>
     </table>
     <footer><div class="legend"><span>🟢 Release</span><span>🟡 Hold</span><span>🔴 Rework</span></div><div>Quyết định theo camera / track / đoạn frame, không Hold cả sequence khi chỉ một phần lỗi.</div></footer>

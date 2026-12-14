@@ -13,10 +13,11 @@
 | `sequence_03` | `cam03` | Release | — | Không có cờ | Bàn giao phần camera sạch |
 | `sequence_03` | `cam05`, frame 0–9 | Hold | SNS | Moving-static `9.7 px` | Kiểm tra đồng bộ cam05, xác nhận lại đoạn frame 0–9 trước khi Release |
 | `sequence_04` | `cam01`, track 5, frame 0–19 | Rework | LBL | Box `9.50 m`, LiDAR span `4.77 m` (`50%`) | Sửa label track 5; bàn giao khi kích thước hộp khớp thân xe |
+| `sequence_04` | `cam01`, track 90, frame 4–11 | Rework | MDL | `0` điểm LiDAR hỗ trợ trong `8` frame (`<10 pts`) | Xóa/sửa box ma track 90, chạy lại `no_support` và xác nhận không còn box trên mặt đường trống |
 | `sequence_04` | `cam03`, `cam05` | Release | — | Không có cờ | Bàn giao phần camera sạch |
-| `sequence_05` | `cam01`, frame 12–19 | Hold | SNS | Calibration step `0.75°` | Xác nhận bằng mắt hold-out và xử lý lệch calibration trước khi Release |
-| `sequence_05` | `cam03`, frame 14–15 | Hold | LBL | Implied speed `95 m/s` | Kiểm tra ID/label track 3; chỉ Release khi nguyên nhân được xác nhận và sửa |
-| `sequence_05` | `cam05`, frame 14–15 | Hold | LBL | Implied speed `91 m/s` | Kiểm tra ID/label track 8; chỉ Release khi nguyên nhân được xác nhận và sửa |
+| `sequence_05` | `cam01`, frame 12–19 | Hold | SNS | Calibration step `0.75°`, đã xác nhận đúng | Hiệu chỉnh cam01, chạy lại projection rồi mới Release |
+| `sequence_05` | `cam05`, track 3/8, frame 14–15 | Rework | LBL | Implied speed `95` và `91 m/s`, đã xác nhận do tráo ID | Sửa ID track 3/8, chạy lại luật; tốc độ suy ra phải về mức xe hợp lý |
+| `sequence_05` | `cam03` | Release | — | Không có cờ trên cam03 | Bàn giao phần camera sạch; các lỗi hold-out nằm ở cam01/cam05 |
 
 - Mã nguyên nhân hợp lệ:
   - `LBL`: Người gán nhãn (kích thước sai/trôi, yaw lật, đổi ID, box ma chấp nhận cả `MDL`).
