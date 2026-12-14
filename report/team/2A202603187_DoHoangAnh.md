@@ -4,7 +4,7 @@
 
 - Họ tên: Đỗ Hoàng Anh
 - MSSV: 2A202603187
-- Email: dohoanhanh92004@gmail.com
+- Email: dohoanganh@gmail.com
 - Bí danh & vai trò trong nhóm: `P2` — Người chạy lệnh (Chạy `labkit --health`, `fusion_checks_l2.py`, cập nhật cột `checked/correct` trong `flags_01..04.csv`, khóa tag `lock-d27`, chạy hold-out `sequence_05`, phụ trách máy CVAT `sequence_02` & `sequence_05`)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
